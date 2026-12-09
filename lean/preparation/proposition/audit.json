@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a or b is zero the index type is empty and the trace is zero, so the trace-one condition excludes that case.",
+      "clause": "density-state",
+      "conclusion": "The witness is a genuine density matrix on finite-dimensional A and B and a fixed two-dimensional measured system.",
+      "definitions": "The complex matrix indexed by Fin a × Fin b × Fin 2 represents the operator on A tensor B tensor the qubit C.",
+      "dependencies": "The state hypothesis uses Mathlib matrix positivity and trace, with the manuscript density definition on README line 21.",
+      "hypotheses": "The input witness must be positive semidefinite with trace one, which is the definition in the frozen manuscript.",
+      "nonvacuity": "Finite product pure states exemplify the density conditions and the pinned family realizes the stronger gap conditions.",
+      "quantifiers": "For every real threshold the same existentially bound matrix is used in the density conditions and in both inequalities.",
+      "scope_and_credit": "The source uses tripartite states in §II and asks about the qubit case in §V.B. The finite dimensions of A and B can grow with the threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive partial transpose preserves trace one and contributes zero negativity, including for the fixed output flag cut.",
+      "clause": "tripartite-negativity",
+      "conclusion": "The three terms implement the AB|C, BC|A, and AC|B cuts of Eq. (4), using the positive convention.",
+      "definitions": "Trace norm is the trace of the positive square root of H†H. Each bipartite negativity subtracts one and divides by two.",
+      "dependencies": "Target lines 9–30 give the transpose, trace norm, and reindexings explicitly. The fixed upstream declaration uses the same three cuts at lines 232–238 and 276–285.",
+      "hypotheses": "Every argument is a density matrix of trace one. This holds for the input and for outputs of the admissible channels.",
+      "nonvacuity": "The positive example in Eq. (14) verifies the sign convention despite the signed-eigenvalue expression printed below Eq. (4).",
+      "quantifiers": "The sum takes one term for each of the three single-subsystem transposes for every tripartite density matrix.",
+      "scope_and_credit": "Xu, Imai, and Gühne supply the sum in Eq. (4). The same fixed standard negativity is used at every dimension, with no dimension-dependent rescaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-probability outcome contributes a zero branch. The Lean formula has no division by the outcome probability.",
+      "clause": "classicalization-channel",
+      "conclusion": "The unnormalized branch is pᵢσᵢ of Eq. (1). The resulting operator is the measure-and-prepare output on A, B, and the output register.",
+      "definitions": "The inner double sum is the partial trace of ρ times the effect on C, and the outer sum takes the tensor products of branches and flag states.",
+      "dependencies": "The branch entry sums ρ indexed at c and c′ against m indexed at c′ and c. The class of legal matrices is specified in delta at Target lines 46–51.",
+      "hypotheses": "Each effect is positive semidefinite, all effects sum to the identity on C, and each flag is positive semidefinite with trace one.",
+      "nonvacuity": "The single identity effect and a pure register state form an admissible example of the measure-and-prepare operation.",
+      "quantifiers": "The output sums all outcomes of a given finite POVM, with one prepared density matrix per outcome on the same output register.",
+      "scope_and_credit": "Eq. (1) permits arbitrary measurements and encodings. The frozen construction includes both perfect and imperfect outcome encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither an empty family of effects on a qubit nor a zero-dimensional output carrying a trace-one flag qualifies as a channel.",
+      "clause": "optimal-loss",
+      "conclusion": "The infimum gives the optimal unavoidable loss. The registered proof attains this value on the unbounded witness family, where the infimum equals the minimum of Eq. (2).",
+      "definitions": "The real infimum is taken of the input negativity minus the tripartite negativity after classicalization, as in the ordering of Eq. (2).",
+      "dependencies": "Target lines 44–51 use sInf. The pinned delta_eq_of_optimum and finite_family_data establish attainment for the same family used in result.",
+      "hypotheses": "The admissibility constraints enforce positivity and completeness of the POVM and the trace-one positivity of each register state.",
+      "nonvacuity": "The one-outcome discard channel is in the optimization set. The pinned witness family has a lower bound on all losses and a two-outcome channel attaining that bound.",
+      "quantifiers": "Both the outcome count k and the common register dimension e range over the natural numbers, and the set ranges over all admissible choices at those sizes.",
+      "scope_and_credit": "Eq. (2) uses the full class from Eq. (1). The sharp value on the witness family comes from the pinned TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The flag projector has trace one. The output depends on the reduced state even if an informative measurement would have several outcomes.",
+      "clause": "discard-loss",
+      "conclusion": "The difference subtracts the negativity of the reduced state tensored with the pure flag from the input negativity, in the direction of Eq. (9).",
+      "definitions": "Branch with the identity matrix traces out C. The indicator of two zero flag indices is the matrix of the zero-basis projector.",
+      "dependencies": "Target lines 53–57 implement Eq. (9). The explicit branch definition reduces the sum to the diagonal in the measured index when the effect is the identity.",
+      "hypotheses": "The input is a density matrix on A, B, and a qubit. The identity is on C and the prepared pure flag is on Fin 2.",
+      "nonvacuity": "The discard operation itself is realized by the admissible identity-effect POVM with one pure output flag.",
+      "quantifiers": "For each input density matrix the discard loss uses its own AB marginal and the same fixed qubit flag.",
+      "scope_and_credit": "Xu, Imai, and Gühne define this upper bound in Eq. (9). The additional loss in §V.B subtracts the optimal loss from this discard loss.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative real thresholds are included. The proof family also meets arbitrarily large positive thresholds while C stays a qubit.",
+      "clause": "simultaneous-unboundedness",
+      "conclusion": "Both gaps strictly exceed the same threshold, which is on the left of each less-than comparison in Lean. A proof establishes the affirmative direction of the frozen question.",
+      "definitions": "The two functions are delta and deltaTilde minus delta, with the same fixed tripartite negativity in all evaluations.",
+      "dependencies": "Target lines 59–65 use the prior local definitions. The fixed upstream claim is at lines 263–267 and its proof is the result declaration at lines 976–977.",
+      "hypotheses": "The witness is positive semidefinite with trace one on finite A, finite B, and Fin 2. A and B can depend on M.",
+      "nonvacuity": "The pinned finite_family_data yields both exact gaps on one state at each member of its family, and result proves the single shared-threshold proposition.",
+      "quantifiers": "The threshold M is universally quantified over the reals. The two dimensions and one common density matrix are existentially bound after M.",
+      "scope_and_credit": "Section V.B poses the existential question over entanglement measures. The paper’s separate examples establish each phenomenon, and TrureTuring settles simultaneity for the fixed Eq. (4) measure.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c34a682797eac1668e8518727a6e886f03fe005125d5988c7ac2cacf973c246",
+  "repository": "lean4human/L4H-20261209-210346-F721-XuImaiGuhneSimultaneousUnboundedness",
+  "reviewer_operation": "site-review-X64jlwNDplbF0pGMMgxUXBf_4GlL6vr0Atf06V_OmzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and the decoded English and Chinese texts give the same state, measure, channel, and loss definitions as Target.lean. The audit covers Eq. (4) with the positive convention evidenced by Eq. (14), the full finite measure-and-prepare class of Eq. (1), the infimum in Eq. (2) and its attainment on the pinned witnesses, and the pure discard flag of Eq. (9). Every real threshold has one positive semidefinite trace-one witness with both strict inequalities as asked in §V.B. A and B may grow while C stays a qubit. The paper’s separate examples and the prior simultaneous solution have distinct credit.",
+  "source_digest": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1",
+  "target_id": "proposition"
+}

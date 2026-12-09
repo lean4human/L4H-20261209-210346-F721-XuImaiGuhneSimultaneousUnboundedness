@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "More precisely, for every real $M$, must there exist finite-dimensional systems $A,B$ and a single density matrix $\\rho_{ABC}$ on $A\\otimes B\\otimes\\mathbb C^2$ such that",
+      "id": "density-state",
+      "lean_fragment": "  ∀ M : ℝ, ∃ (a b : ℕ) (ρ : Matrix (Fin a × Fin b × Fin 2) (Fin a × Fin b × Fin 2) ℂ),\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one. For any tripartite density matrix $\\omega$ on $A,B,X$, define\n$$\nN(\\omega)=\\sum_{Y\\in\\{A,B,X\\}}\\frac{\\|\\omega^{T_Y}\\|_1-1}{2},\n$$\nwhere $T_Y$ is partial transpose on $Y$ and $\\|H\\|_1=\\operatorname{tr}\\sqrt{H^\\dagger H}$. This takes the standard positive sign of negativity used by the paper's examples.",
+      "id": "tripartite-negativity",
+      "lean_fragment": "/-- Standard positive negativity on a bipartite density matrix. -/\nnoncomputable def XIGClassicalization.negativity {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  (XIGClassicalization.traceNorm (XIGClassicalization.partialTranspose ρ) - 1) / 2\n\n/-- Eq. (4): `N_ABC = N_{AB|C} + N_{BC|A} + N_{AC|B}`, where each term transposes the single subsystem on its right. -/\nnoncomputable def XIGClassicalization.tripartiteNegativity (ρ : Matrix (A × B × C) (A × B × C) ℂ) : ℝ :=\n  XIGClassicalization.negativity (ρ.submatrix (Equiv.prodAssoc A B C) (Equiv.prodAssoc A B C)) +\n    XIGClassicalization.negativity (ρ.submatrix (Equiv.prodComm (B × C) A) (Equiv.prodComm (B × C) A)) +\n    XIGClassicalization.negativity (ρ.submatrix (fun p : (A × C) × B => (p.1.1, p.2, p.1.2))\n      (fun p : (A × C) × B => (p.1.1, p.2, p.1.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classicalization consists of a finite POVM $(m_i)$ on $C$ and a density matrix $\\tau_i$ for each outcome on a common finite-dimensional register $R$. Thus $m_i\\succeq0$ and $\\sum_i m_i=I_C$. The output is\n$$\n\\Phi_C(\\rho_{ABC})=\\sum_i\\operatorname{tr}_C\\!\\bigl(\\rho_{ABC}(I_{AB}\\otimes m_i)\\bigr)\\otimes\\tau_i.\n$$\nUse the unnormalized branches, including outcomes of probability zero. Define",
+      "id": "classicalization-channel",
+      "lean_fragment": "/-- `p_i σ_i = tr_C(ρ_ABC m_i)`. -/\nnoncomputable def XIGClassicalization.branch\n    (ρ : Matrix (A × B × C) (A × B × C) ℂ) (m : Matrix C C ℂ) :\n    Matrix (A × B) (A × B) ℂ :=\n  fun p q => ∑ c, ∑ c', ρ (p.1, p.2, c) (q.1, q.2, c') * m c' c\n\n/-- Eq. (1): `Φ_C(ρ_ABC) = Σ_i p_i σ_i ⊗ τ_i`, with the register states `τ_i` on a system `E`. -/\nnoncomputable def XIGClassicalization.classicalize {ι E : Type} [Fintype ι]\n    (ρ : Matrix (A × B × C) (A × B × C) ℂ) (m : ι → Matrix C C ℂ)\n    (τ : ι → Matrix E E ℂ) : Matrix (A × B × E) (A × B × E) ℂ :=\n  fun p q => ∑ i, XIGClassicalization.branch ρ (m i) (p.1, p.2.1) (q.1, q.2.1) * τ i p.2.2 q.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unnormalized branches, including outcomes of probability zero. Define\n$$\n\\begin{aligned}\n\\Delta_N(\\rho_{ABC})&=\\inf_{\\Phi_C}\\bigl(N(\\rho_{ABC})-N(\\Phi_C(\\rho_{ABC}))\\bigr),\\\\\n\\widetilde{\\Delta}_N(\\rho_{ABC})&=N(\\rho_{ABC})-N(\\rho_{AB}\\otimes|0\\rangle\\langle0|),\n\\qquad \\rho_{AB}=\\operatorname{tr}_C(\\rho_{ABC}).\n\\end{aligned}\n$$\nThe infimum ranges over every finite outcome count and every finite register dimension. The fixed replacement $|0\\rangle\\langle0|$ is a qubit state. The infimum is attained on the family in the cited resolution, agreeing there with the minimum in Eq. (2).",
+      "id": "optimal-loss",
+      "lean_fragment": "/-- Eq. (2) with `E = N_ABC`: `Δ_E(ρ_ABC) = min_{Φ_C ∈ N_C} {E[ρ_ABC] − E[Φ_C(ρ_ABC)]}`, over every finite measurement on `C`\nand every assignment of register states. -/\nnoncomputable def XIGClassicalization.delta (ρ : Matrix (A × B × C) (A × B × C) ℂ) : ℝ :=\n  sInf {x | ∃ (k e : ℕ) (m : Fin k → Matrix C C ℂ) (τ : Fin k → Matrix (Fin e) (Fin e) ℂ),\n    ((∀ i, (m i).PosSemidef) ∧ ∑ i, m i = 1) ∧\n      (∀ i, (τ i).PosSemidef ∧ (τ i).trace = 1) ∧\n      x = XIGClassicalization.tripartiteNegativity ρ -\n         XIGClassicalization.tripartiteNegativity (XIGClassicalization.classicalize ρ m τ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\Delta_N(\\rho_{ABC})&=\\inf_{\\Phi_C}\\bigl(N(\\rho_{ABC})-N(\\Phi_C(\\rho_{ABC}))\\bigr),\\\\\n\\widetilde{\\Delta}_N(\\rho_{ABC})&=N(\\rho_{ABC})-N(\\rho_{AB}\\otimes|0\\rangle\\langle0|),\n\\qquad \\rho_{AB}=\\operatorname{tr}_C(\\rho_{ABC}).\n\\end{aligned}\n$$\nThe infimum ranges over every finite outcome count and every finite register dimension. The fixed replacement $|0\\rangle\\langle0|$ is a qubit state. The infimum is attained on the family in the cited resolution, agreeing there with the minimum in Eq. (2).",
+      "id": "discard-loss",
+      "lean_fragment": "/-- Eq. (9) with `E = N_ABC`: `Δ̃_E(ρ_ABC) = E[ρ_ABC] − E[ρ_AB ⊗ |0⟩⟨0|]`, with `ρ_AB = tr_C(ρ_ABC)`. -/\nnoncomputable def XIGClassicalization.deltaTilde (ρ : Matrix (A × B × Fin 2) (A × B × Fin 2) ℂ) : ℝ :=\n  XIGClassicalization.tripartiteNegativity ρ -\n    XIGClassicalization.tripartiteNegativity (fun p q : A × B × Fin 2 =>\n      XIGClassicalization.branch ρ 1 (p.1, p.2.1) (q.1, q.2.1) * (if p.2.2 = 0 ∧ q.2.2 = 0 then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $N$, the tripartite negativity in Eq. (4). Can the unavoidable entanglement loss under classicalization and the extra loss from discarding the measurement record both be arbitrarily large when the measured system $C$ is a single qubit?\n\nMore precisely, for every real $M$, must there exist finite-dimensional systems $A,B$ and a single density matrix $\\rho_{ABC}$ on $A\\otimes B\\otimes\\mathbb C^2$ such that\n$$\n\\Delta_N(\\rho_{ABC})>M\n\\qquad\\text{and}\\qquad\n\\widetilde{\\Delta}_N(\\rho_{ABC})-\\Delta_N(\\rho_{ABC})>M\\,?\n$$\nThe local dimensions of $A$ and $B$ may depend on $M$. An affirmative answer for this fixed $N$ answers the authors' existential question over entanglement measures.",
+      "id": "simultaneous-unboundedness",
+      "lean_fragment": "/-- Section V.B, for the fixed tripartite negativity `E = N_ABC`: with `C` a qubit, both `Δ_E` and `Δ̃_E − Δ_E` are\nunbounded over finite-dimensional `A`, `B` and states `ρ_ABC`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℝ, ∃ (a b : ℕ) (ρ : Matrix (Fin a × Fin b × Fin 2) (Fin a × Fin b × Fin 2) ℂ),\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      M < XIGClassicalization.delta ρ ∧\n      M < XIGClassicalization.deltaTilde ρ - XIGClassicalization.delta ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0265f02f5adfda90873eef7d1252f88776c7ba7",
+  "reading": {
+    "en": {
+      "contribution": "The file target fixes the tripartite negativity of Eq. (4), quantifies over every finite measure-and-prepare channel in the first loss, and asks for a single density matrix exceeding any given real threshold in both gaps. The pinned TrureTuring result supplies such a family and shows the optimum is attained there.",
+      "credit": "Zhen-Peng Xu, Satoya Imai, and Otfried Gühne posed the question in §V.B of arXiv:2206.12834v2. The flower-state example and Observation 6 establish the separate phenomena. The simultaneous solution for tripartite negativity is credited to the TrureTuring contributors at the cited commit.",
+      "motivation": "A measurement destroys the quantum system C and leaves a record. The two gaps distinguish the unavoidable loss under optimal use of that record from the additional loss if it is discarded. The question asks how large both effects can be when C is one qubit.",
+      "statement": "Fix $N$, the tripartite negativity in Eq. (4). Can the unavoidable entanglement loss under classicalization and the extra loss from discarding the measurement record both be arbitrarily large when the measured system $C$ is a single qubit?\n\nMore precisely, for every real $M$, must there exist finite-dimensional systems $A,B$ and a single density matrix $\\rho_{ABC}$ on $A\\otimes B\\otimes\\mathbb C^2$ such that\n$$\n\\Delta_N(\\rho_{ABC})>M\n\\qquad\\text{and}\\qquad\n\\widetilde{\\Delta}_N(\\rho_{ABC})-\\Delta_N(\\rho_{ABC})>M\\,?\n$$\nThe local dimensions of $A$ and $B$ may depend on $M$. An affirmative answer for this fixed $N$ answers the authors' existential question over entanglement measures.",
+      "title": "Xu–Imai–Gühne’s simultaneous unboundedness question for tripartite negativity"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定式 (4) 的三体负性。第一个损失遍及所有有限测量后制备信道，并要求每个实阈值都有一个密度矩阵使两个差值同时严格超过阈值。固定的 TrureTuring 声明给出同一族见证态，并在该族上证明最优损失可以达到。",
+      "credit": "Zhen-Peng Xu、Satoya Imai 和 Otfried Gühne 在 arXiv:2206.12834v2 第 V.B 节提出同时无界问题。花态例子与观察 6 分别说明两类损失可大。固定提交的三体负性同时无界解答归功于 TrureTuring 贡献者。",
+      "motivation": "测量销毁系统 C，但留下可编码的经典信息。两种损失分别衡量最优利用这些信息时不可避免的损失，以及丢弃信息造成的额外损失。原文问仅测量一个量子比特时，两种损失能否在同一态上同时任意大。",
+      "statement": "固定式 (4) 的三体负性 $N$。当被测系统 $C$ 仅为一个量子比特时，经典化不可避免的纠缠损失与丢弃测量记录造成的额外损失，能否在同一状态上同时任意大？\n\n具体而言，对每个实数 $M$，是否都存在有限维系统 $A,B$ 及 $A\\otimes B\\otimes\\mathbb C^2$ 上的同一个密度矩阵 $\\rho_{ABC}$，使得\n$$\n\\Delta_N(\\rho_{ABC})>M\n\\qquad\\text{且}\\qquad\n\\widetilde{\\Delta}_N(\\rho_{ABC})-\\Delta_N(\\rho_{ABC})>M\\,?\n$$\n$A$ 与 $B$ 的局部维数可以依赖于 $M$。对这个固定的 $N$ 给出肯定答案，即可回答原文关于是否存在这种纠缠度量的问题。",
+      "title": "Xu–Imai–Gühne 的三体负性双损失同时无界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210346-F721-XuImaiGuhneSimultaneousUnboundedness",
+  "review_scope": {
+    "boundary_cases": "A zero-probability outcome contributes a zero unnormalized branch without division. Positive trace one excludes zero-dimensional density matrices. An empty POVM cannot sum to the identity of the measured qubit.",
+    "correspondence": {
+      "conclusion": "For every real M one witness has delta strictly above M and deltaTilde minus delta strictly above M. The local dimensions of A and B may vary with M.",
+      "correspondence": "The matrix order is A × B × C. Each of the three partial transposes is implemented as a second-factor transpose after reindexing. Fin k and Fin e range over all finite outcome counts and all finite output dimensions, and branch with the identity is the partial trace.",
+      "definitions": "Eq. (4) sums the standard positive bipartite negativities for transposes on C, A, and B. Eq. (1) gives the unnormalized branches and the outcome-dependent output states. The target uses the infimum for Eq. (2) and the fixed pure flag from Eq. (9).",
+      "hypotheses": "The witness is a positive semidefinite trace-one matrix over complex finite-dimensional systems A and B and a two-dimensional C. Each POVM effect is positive semidefinite, their sum is the identity, and each register matrix is positive semidefinite with trace one.",
+      "reviewer": "site-review-X64jlwNDplbF0pGMMgxUXBf_4GlL6vr0Atf06V_OmzM",
+      "scope": "The source permits the choice of measure. The affirmative fixed-measure claim supplies a witness to that choice. The paper records separate unbounded examples and leaves simultaneity open. The pinned TrureTuring proof establishes the simultaneous claim for Eq. (4) and attains the infimum on its witness family.",
+      "source_statement": "In arXiv:2206.12834v2, p. 5, §V.B asks whether there exist a choice of entanglement measure and states for which both gaps can simultaneously be arbitrarily large with C a qubit. The frozen statement chooses the single measure N in Eq. (4)."
+    },
+    "dependencies": "The target imports Mathlib and gives its matrix, norm, and optimization definitions locally. The correspondence uses paper Eqs. (1), (2), (4), and (9), with Eq. (14) confirming the positive sign and the pinned result supplying an attained optimum on the witness family.",
+    "domains": "All systems are finite-dimensional complex Hilbert spaces. Only the measured party C and the fixed discard flag have dimension two. The optimized register has arbitrary finite dimension and the threshold is real.",
+    "nonvacuity": "The one-outcome identity POVM with a fixed pure qubit record is admissible. The upstream state family has dimensions 2d, 2d, and 2, attains the infimum, and makes both gaps exceed any prescribed finite threshold for sufficiently large d.",
+    "preparer": "site-publication-e0265f02f5adfda90873eef7d1252f88776c7ba7",
+    "reviewer": "site-review-X64jlwNDplbF0pGMMgxUXBf_4GlL6vr0Atf06V_OmzM",
+    "source_sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1",
+    "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhen-Peng Xu",
+      "Satoya Imai",
+      "Otfried Gühne"
+    ],
+    "locator": "arXiv:2206.12834v2, p. 5, §V.B, final paragraph beginning “Inspired by those two examples”. The operations and the two losses are defined in Eqs. (1), (2) and (9), with tripartite negativity in Eq. (4).",
+    "path": "README.md",
+    "prior_credit": "Xu, Imai, and Gühne pose the simultaneous question in §V.B. Their §V.A flower state exhibits an unbounded extra discard loss for squashed entanglement, and Observation 6 gives an unbounded unavoidable loss for tripartite negativity. TrureTuring contributors proved both losses simultaneously unbounded on a single state family using the fixed Eq. (4) tripartite negativity, as recorded in the pinned Lean declaration and Blueprint.",
+    "revision": "e0265f02f5adfda90873eef7d1252f88776c7ba7",
+    "sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1"
+  },
+  "source_digest": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1",
+  "sources": {
+    "README.md": {
+      "sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nvariable {A B C : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n  [Fintype C] [DecidableEq C]\n\n/-- Partial transpose in the second tensor factor. -/\ndef XIGClassicalization.partialTranspose {a b : Type*}\n    (ρ : Matrix (a × b) (a × b) ℂ) : Matrix (a × b) (a × b) ℂ :=\n  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- Trace of the positive square root of the Gram matrix. -/\nnoncomputable def XIGClassicalization.traceNorm {m n R : Type*} [Fintype m] [Fintype n]\n    [RCLike R] (M : Matrix m n R) : ℝ :=\n  RCLike.re (CFC.sqrt (Mᴴ * M)).trace\n\n/-- Standard positive negativity on a bipartite density matrix. -/\nnoncomputable def XIGClassicalization.negativity {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  (XIGClassicalization.traceNorm (XIGClassicalization.partialTranspose ρ) - 1) / 2\n\n/-- Eq. (4): `N_ABC = N_{AB|C} + N_{BC|A} + N_{AC|B}`, where each term transposes the single subsystem on its right. -/\nnoncomputable def XIGClassicalization.tripartiteNegativity (ρ : Matrix (A × B × C) (A × B × C) ℂ) : ℝ :=\n  XIGClassicalization.negativity (ρ.submatrix (Equiv.prodAssoc A B C) (Equiv.prodAssoc A B C)) +\n    XIGClassicalization.negativity (ρ.submatrix (Equiv.prodComm (B × C) A) (Equiv.prodComm (B × C) A)) +\n    XIGClassicalization.negativity (ρ.submatrix (fun p : (A × C) × B => (p.1.1, p.2, p.1.2))\n      (fun p : (A × C) × B => (p.1.1, p.2, p.1.2)))\n\n/-- `p_i σ_i = tr_C(ρ_ABC m_i)`. -/\nnoncomputable def XIGClassicalization.branch\n    (ρ : Matrix (A × B × C) (A × B × C) ℂ) (m : Matrix C C ℂ) :\n    Matrix (A × B) (A × B) ℂ :=\n  fun p q => ∑ c, ∑ c', ρ (p.1, p.2, c) (q.1, q.2, c') * m c' c\n\n/-- Eq. (1): `Φ_C(ρ_ABC) = Σ_i p_i σ_i ⊗ τ_i`, with the register states `τ_i` on a system `E`. -/\nnoncomputable def XIGClassicalization.classicalize {ι E : Type} [Fintype ι]\n    (ρ : Matrix (A × B × C) (A × B × C) ℂ) (m : ι → Matrix C C ℂ)\n    (τ : ι → Matrix E E ℂ) : Matrix (A × B × E) (A × B × E) ℂ :=\n  fun p q => ∑ i, XIGClassicalization.branch ρ (m i) (p.1, p.2.1) (q.1, q.2.1) * τ i p.2.2 q.2.2\n\n/-- Eq. (2) with `E = N_ABC`: `Δ_E(ρ_ABC) = min_{Φ_C ∈ N_C} {E[ρ_ABC] − E[Φ_C(ρ_ABC)]}`, over every finite measurement on `C`\nand every assignment of register states. -/\nnoncomputable def XIGClassicalization.delta (ρ : Matrix (A × B × C) (A × B × C) ℂ) : ℝ :=\n  sInf {x | ∃ (k e : ℕ) (m : Fin k → Matrix C C ℂ) (τ : Fin k → Matrix (Fin e) (Fin e) ℂ),\n    ((∀ i, (m i).PosSemidef) ∧ ∑ i, m i = 1) ∧\n      (∀ i, (τ i).PosSemidef ∧ (τ i).trace = 1) ∧\n      x = XIGClassicalization.tripartiteNegativity ρ -\n         XIGClassicalization.tripartiteNegativity (XIGClassicalization.classicalize ρ m τ)}\n\n/-- Eq. (9) with `E = N_ABC`: `Δ̃_E(ρ_ABC) = E[ρ_ABC] − E[ρ_AB ⊗ |0⟩⟨0|]`, with `ρ_AB = tr_C(ρ_ABC)`. -/\nnoncomputable def XIGClassicalization.deltaTilde (ρ : Matrix (A × B × Fin 2) (A × B × Fin 2) ℂ) : ℝ :=\n  XIGClassicalization.tripartiteNegativity ρ -\n    XIGClassicalization.tripartiteNegativity (fun p q : A × B × Fin 2 =>\n      XIGClassicalization.branch ρ 1 (p.1, p.2.1) (q.1, q.2.1) * (if p.2.2 = 0 ∧ q.2.2 = 0 then 1 else 0))\n\n/-- Section V.B, for the fixed tripartite negativity `E = N_ABC`: with `C` a qubit, both `Δ_E` and `Δ̃_E − Δ_E` are\nunbounded over finite-dimensional `A`, `B` and states `ρ_ABC`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℝ, ∃ (a b : ℕ) (ρ : Matrix (Fin a × Fin b × Fin 2) (Fin a × Fin b × Fin 2) ℂ),\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      M < XIGClassicalization.delta ρ ∧\n      M < XIGClassicalization.deltaTilde ρ - XIGClassicalization.delta ρ\n",
+    "state": "preparing",
+    "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
+  },
+  "target_id": "proposition"
+}
