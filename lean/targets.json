@@ -24,6 +24,30 @@
           "value": "这道题检验了单个量子比特能否同时导致任意大的测量损失，并使保留测量记录所能挽救的纠缠也任意大。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero-probability outcome contributes a zero unnormalized branch without division. Positive trace one excludes zero-dimensional density matrices. An empty POVM cannot sum to the identity of the measured qubit.",
+        "correspondence": {
+          "conclusion": "For every real M one witness has delta strictly above M and deltaTilde minus delta strictly above M. The local dimensions of A and B may vary with M.",
+          "correspondence": "The matrix order is A × B × C. Each of the three partial transposes is implemented as a second-factor transpose after reindexing. Fin k and Fin e range over all finite outcome counts and all finite output dimensions, and branch with the identity is the partial trace.",
+          "definitions": "Eq. (4) sums the standard positive bipartite negativities for transposes on C, A, and B. Eq. (1) gives the unnormalized branches and the outcome-dependent output states. The target uses the infimum for Eq. (2) and the fixed pure flag from Eq. (9).",
+          "hypotheses": "The witness is a positive semidefinite trace-one matrix over complex finite-dimensional systems A and B and a two-dimensional C. Each POVM effect is positive semidefinite, their sum is the identity, and each register matrix is positive semidefinite with trace one.",
+          "reviewer": "site-review-X64jlwNDplbF0pGMMgxUXBf_4GlL6vr0Atf06V_OmzM",
+          "scope": "The source permits the choice of measure. The affirmative fixed-measure claim supplies a witness to that choice. The paper records separate unbounded examples and leaves simultaneity open. The pinned TrureTuring proof establishes the simultaneous claim for Eq. (4) and attains the infimum on its witness family.",
+          "source_statement": "In arXiv:2206.12834v2, p. 5, §V.B asks whether there exist a choice of entanglement measure and states for which both gaps can simultaneously be arbitrarily large with C a qubit. The frozen statement chooses the single measure N in Eq. (4)."
+        },
+        "dependencies": "The target imports Mathlib and gives its matrix, norm, and optimization definitions locally. The correspondence uses paper Eqs. (1), (2), (4), and (9), with Eq. (14) confirming the positive sign and the pinned result supplying an attained optimum on the witness family.",
+        "domains": "All systems are finite-dimensional complex Hilbert spaces. Only the measured party C and the fixed discard flag have dimension two. The optimized register has arbitrary finite dimension and the threshold is real.",
+        "evidence": {
+          "audit_sha256": "3c8af1255264d2a12d635685537b0d2107af87aff4ef3d208f2e7eb7b8d63480",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c34a682797eac1668e8518727a6e886f03fe005125d5988c7ac2cacf973c246"
+        },
+        "nonvacuity": "The one-outcome identity POVM with a fixed pure qubit record is admissible. The upstream state family has dimensions 2d, 2d, and 2, attains the infimum, and makes both gaps exceed any prescribed finite threshold for sufficiently large d.",
+        "preparer": "site-publication-e0265f02f5adfda90873eef7d1252f88776c7ba7",
+        "reviewer": "site-review-X64jlwNDplbF0pGMMgxUXBf_4GlL6vr0Atf06V_OmzM",
+        "source_sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1",
+        "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
+      },
       "source": {
         "authors": [
           "Zhen-Peng Xu",
@@ -36,7 +60,7 @@
         "revision": "e0265f02f5adfda90873eef7d1252f88776c7ba7",
         "sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
     }
   }
