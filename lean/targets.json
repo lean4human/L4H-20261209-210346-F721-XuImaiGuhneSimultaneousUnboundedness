@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210346-F721-XuImaiGuhneSimultaneousUnboundedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $N$, the tripartite negativity in Eq. (4). Can the unavoidable entanglement loss under classicalization and the extra loss from discarding the measurement record both be arbitrarily large when the measured system $C$ is a single qubit?\n\nMore precisely, for every real $M$, must there exist finite-dimensional systems $A,B$ and a single density matrix $\\rho_{ABC}$ on $A\\otimes B\\otimes\\mathbb C^2$ such that\n$$\n\\Delta_N(\\rho_{ABC})>M\n\\qquad\\text{and}\\qquad\n\\widetilde{\\Delta}_N(\\rho_{ABC})-\\Delta_N(\\rho_{ABC})>M\\,?\n$$\nThe local dimensions of $A$ and $B$ may depend on $M$. An affirmative answer for this fixed $N$ answers the authors' existential question over entanglement measures.",
+          "title": "Xu–Imai–Gühne’s simultaneous unboundedness question for tripartite negativity",
+          "value": "The question tests whether one qubit can control both an arbitrarily large unavoidable loss from measurement and an arbitrarily large amount of entanglement that survives if the measurement record is retained."
+        },
+        "zh": {
+          "statement": "固定式 (4) 的三体负性 $N$。当被测系统 $C$ 仅为一个量子比特时，经典化不可避免的纠缠损失与丢弃测量记录造成的额外损失，能否在同一状态上同时任意大？\n\n具体而言，对每个实数 $M$，是否都存在有限维系统 $A,B$ 及 $A\\otimes B\\otimes\\mathbb C^2$ 上的同一个密度矩阵 $\\rho_{ABC}$，使得\n$$\n\\Delta_N(\\rho_{ABC})>M\n\\qquad\\text{且}\\qquad\n\\widetilde{\\Delta}_N(\\rho_{ABC})-\\Delta_N(\\rho_{ABC})>M\\,?\n$$\n$A$ 与 $B$ 的局部维数可以依赖于 $M$。对这个固定的 $N$ 给出肯定答案，即可回答原文关于是否存在这种纠缠度量的问题。",
+          "title": "Xu–Imai–Gühne 的三体负性双损失同时无界问题",
+          "value": "这道题检验了单个量子比特能否同时导致任意大的测量损失，并使保留测量记录所能挽救的纠缠也任意大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhen-Peng Xu",
+          "Satoya Imai",
+          "Otfried Gühne"
+        ],
+        "locator": "arXiv:2206.12834v2, p. 5, §V.B, final paragraph beginning “Inspired by those two examples”. The operations and the two losses are defined in Eqs. (1), (2) and (9), with tripartite negativity in Eq. (4).",
+        "path": "README.md",
+        "prior_credit": "Xu, Imai, and Gühne pose the simultaneous question in §V.B. Their §V.A flower state exhibits an unbounded extra discard loss for squashed entanglement, and Observation 6 gives an unbounded unavoidable loss for tripartite negativity. TrureTuring contributors proved both losses simultaneously unbounded on a single state family using the fixed Eq. (4) tripartite negativity, as recorded in the pinned Lean declaration and Blueprint.",
+        "revision": "e0265f02f5adfda90873eef7d1252f88776c7ba7",
+        "sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1"
+      },
+      "state": "preparing",
+      "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
+    }
+  }
 }
