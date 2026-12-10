@@ -24,6 +24,30 @@
           "value": "这道题检验了单个量子比特能否同时导致任意大的测量损失，并使保留测量记录所能挽救的纠缠也任意大。"
         }
       },
+      "review": {
+        "boundary_cases": "The comparison is strict for every real threshold. Unit trace excludes empty state spaces, and unnormalized branches include probability-zero outcomes.",
+        "correspondence": {
+          "conclusion": "For every real threshold, one state on finite A and B and a qubit C strictly exceeds that threshold in both the optimal loss and the additional discard loss.",
+          "correspondence": "The two Lean comparisons share the same matrix and threshold. PosSemidef and trace one give the state constraints. Fin 2 fixes C, and delta and deltaTilde implement the two losses.",
+          "definitions": "Equations (1), (2), (4), and (9) specify the channel, optimal loss, three-cut negativity, and discard loss. The chosen positive negativity agrees with the paper’s examples.",
+          "hypotheses": "A and B are finite-dimensional, C is a qubit, and the state is positive semidefinite of trace one. The channel allows every finite POVM and finite register.",
+          "reviewer": "site-review--Mo6DCVZB6fgxkus1HRoJECTG-ONKun968zlKvdDeWQ",
+          "scope": "A positive result for the fixed Eq. (4) measure answers the article’s existential question. The three-qubit minimum question in §III.A is independent.",
+          "source_statement": "ArXiv v2 p. 5 §V.B asks whether some entanglement measure gives simultaneous unboundedness of Delta and the additional discard loss when C is a qubit."
+        },
+        "dependencies": "The target uses Mathlib matrices and continuous functional calculus. The pinned external theorem provides the solution reference and has a separately reviewed formal target.",
+        "domains": "A finite-dimensional complex space can be indexed by Fin a or Fin b, and Fin 2 fixes the measured subsystem at dimension two. The infimum permits every finite number of outcomes and finite common register dimension.",
+        "evidence": {
+          "audit_sha256": "370246f06fbc8775ba356d46e82cf45fe61da441c1938e14f303a9df9b9105c7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a167244915cd2c08570d8419b10108372c49ed662b6a978d0a023bcee20d5ea4"
+        },
+        "nonvacuity": "A one-outcome identity measurement with a pure flag gives an admissible map. The cited fixed family has normalized witnesses and achieves the optimum over all finite channels.",
+        "preparer": "site-publication-ca69c25f991107ccb22f6c0c5c379fe592d0b172",
+        "reviewer": "site-review--Mo6DCVZB6fgxkus1HRoJECTG-ONKun968zlKvdDeWQ",
+        "source_sha256": "1e971029e5a4e4acd185ed716099b114e0baca53ddb0b1d57da8223a409b9205",
+        "target_digest": "706afb80cbea86d7474a1c550a309d967a9d6944832cbe98b267de094e2c0645"
+      },
       "source": {
         "authors": [
           "Zhen-Peng Xu",
@@ -36,7 +60,7 @@
         "revision": "ca69c25f991107ccb22f6c0c5c379fe592d0b172",
         "sha256": "1e971029e5a4e4acd185ed716099b114e0baca53ddb0b1d57da8223a409b9205"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "706afb80cbea86d7474a1c550a309d967a9d6944832cbe98b267de094e2c0645"
     }
   }
