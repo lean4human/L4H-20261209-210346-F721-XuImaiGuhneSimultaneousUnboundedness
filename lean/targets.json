@@ -33,11 +33,11 @@
         "locator": "arXiv:2206.12834v2, p. 5, §V.B, final paragraph beginning “Inspired by those two examples”. The operations and the two losses are defined in Eqs. (1), (2) and (9), with tripartite negativity in Eq. (4).",
         "path": "README.md",
         "prior_credit": "Xu, Imai, and Gühne pose the simultaneous question in §V.B. Their §V.A flower state exhibits an unbounded extra discard loss for squashed entanglement, and Observation 6 gives an unbounded unavoidable loss for tripartite negativity. TrureTuring contributors proved both losses simultaneously unbounded on a single state family using the fixed Eq. (4) tripartite negativity, as recorded in the pinned Lean declaration and Blueprint.",
-        "revision": "e0265f02f5adfda90873eef7d1252f88776c7ba7",
-        "sha256": "94e621026c9390fa01853dde43a242077998bd505c8b7a68309a373f3bb821f1"
+        "revision": "ca69c25f991107ccb22f6c0c5c379fe592d0b172",
+        "sha256": "1e971029e5a4e4acd185ed716099b114e0baca53ddb0b1d57da8223a409b9205"
       },
       "state": "preparing",
-      "target_digest": "a8b1a6f3c090bf20a9bae379a426ae267e3befded3f1eede6e7a41e9117e26a2"
+      "target_digest": "706afb80cbea86d7474a1c550a309d967a9d6944832cbe98b267de094e2c0645"
     }
   }
 }
