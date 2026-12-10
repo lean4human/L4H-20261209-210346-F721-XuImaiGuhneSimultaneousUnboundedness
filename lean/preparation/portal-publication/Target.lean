@@ -13,7 +13,7 @@ def XIGClassicalization.partialTranspose {a b : Type*}
 
 /-- Trace of the positive square root of the Gram matrix. -/
 noncomputable def XIGClassicalization.traceNorm {m n R : Type*} [Fintype m] [Fintype n]
-    [RCLike R] (M : Matrix m n R) : ℝ :=
+    [DecidableEq n] [RCLike R] (M : Matrix m n R) : ℝ :=
   RCLike.re (CFC.sqrt (Mᴴ * M)).trace
 
 /-- Standard positive negativity on a bipartite density matrix. -/

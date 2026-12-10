@@ -45,3 +45,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \end{aligned}
     $$
     The infimum ranges over every finite outcome count and every finite register dimension. The fixed replacement $|0\rangle\langle0|$ is a qubit state. The infimum is attained on the family in the cited resolution, agreeing there with the minimum in Eq. (2).
+
+## Source attribution
+
+Authors: Zhen-Peng Xu, Satoya Imai, Otfried Gühne
+
+Location: arXiv:2206.12834v2, p. 5, §V.B, final paragraph beginning “Inspired by those two examples”. The operations and the two losses are defined in Eqs. (1), (2) and (9), with tripartite negativity in Eq. (4).
+
+Xu, Imai, and Gühne pose the simultaneous question in §V.B. Their §V.A flower state exhibits an unbounded extra discard loss for squashed entanglement, and Observation 6 gives an unbounded unavoidable loss for tripartite negativity. TrureTuring contributors proved both losses simultaneously unbounded on a single state family using the fixed Eq. (4) tripartite negativity, as recorded in the pinned Lean declaration and Blueprint.
+
+Previous manuscript commit: `e0265f02f5adfda90873eef7d1252f88776c7ba7`
+
+## 中文题面
+
+固定式 (4) 的三体负性 $N$。当被测系统 $C$ 仅为一个量子比特时，经典化不可避免的纠缠损失与丢弃测量记录造成的额外损失，能否在同一状态上同时任意大？
+
+具体而言，对每个实数 $M$，是否都存在有限维系统 $A,B$ 及 $A\otimes B\otimes\mathbb C^2$ 上的同一个密度矩阵 $\rho_{ABC}$，使得
+$$
+\Delta_N(\rho_{ABC})>M
+\qquad\text{且}\qquad
+\widetilde{\Delta}_N(\rho_{ABC})-\Delta_N(\rho_{ABC})>M\,?
+$$
+$A$ 与 $B$ 的局部维数可以依赖于 $M$。对这个固定的 $N$ 给出肯定答案，即可回答原文关于是否存在这种纠缠度量的问题。
