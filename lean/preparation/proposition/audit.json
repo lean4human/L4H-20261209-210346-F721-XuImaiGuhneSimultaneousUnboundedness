@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict inequality applies even at zero or negative thresholds. The witnesses can grow through the finite dimensions of the first two systems.",
+      "clause": "simultaneous-qubit-gaps",
+      "conclusion": "Both losses must be strictly greater than the same threshold for the same density matrix, in the affirmative direction.",
+      "definitions": "The two quantities are optimal classicalization loss and discard loss minus optimal classicalization loss.",
+      "dependencies": "The values in the goal use Eq. (1) for classicalization, Eq. (2) for optimization, Eq. (4) for negativity, and Eq. (9) for discarding.",
+      "hypotheses": "The measured subsystem has exactly dimension two, and the other two dimensions may vary with the threshold.",
+      "nonvacuity": "The pinned result supplies a common finite-dimensional density matrix for every real threshold.",
+      "quantifiers": "The threshold ranges over all real numbers before the existential choice of two dimensions and one density matrix.",
+      "scope_and_credit": "Xu, Imai, and Gühne formulate the existential research question in §V.B. The pinned TrureTuring theorem proves a positive answer for Eq. (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes a global state on a zero-dimensional tensor product and allows positive semidefinite states of any rank.",
+      "clause": "density-matrix",
+      "conclusion": "These constraints make the input and prepared states density matrices for the channel and negativity formulas.",
+      "definitions": "Positive semidefiniteness and unit trace are imposed together on the very same complex matrix that enters the losses.",
+      "dependencies": "The target uses Mathlib complex matrices, PosSemidef in the matrix order, and ordinary matrix trace.",
+      "hypotheses": "The input and each prepared register state are positive semidefinite and have complex matrix trace equal to one.",
+      "nonvacuity": "A rank-one density matrix on any nonzero product space satisfies both state conditions, and the cited family supplies the required witnesses.",
+      "quantifiers": "The existential state is a matrix on the full tensor product, and the states prepared for each outcome satisfy the same normalization conditions.",
+      "scope_and_credit": "The source uses density matrices throughout §II and §V.B. The frozen manuscript makes positivity and unit trace explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace norm formula applies to singular matrices and gives zero negativity on a positive, trace-one partial transpose.",
+      "clause": "tripartite-negativity",
+      "conclusion": "The three factors transposed by the target, in order, are C, A, and B. Together they give the sum in Eq. (4).",
+      "definitions": "The trace norm is the trace of the positive square root of the conjugate Gram matrix. Each term subtracts one and divides by two.",
+      "dependencies": "The target reindexes each cut into the second factor of a bipartite matrix and uses the real trace of the CFC square root.",
+      "hypotheses": "The cut convention uses trace-one states on finite complex spaces, with the measured system or the prepared register serving as the third factor.",
+      "nonvacuity": "Computational-basis product density matrices have three positive partial transposes and yield zero for this measure.",
+      "quantifiers": "The same definition applies to each input and output density matrix. The sum contains one term for each of the three single-subsystem transposes.",
+      "scope_and_credit": "The expression below Eq. (5) prints a signed sum of negative eigenvalues. The positive trace-norm convention agrees with Fig. 2 and Observation 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-probability outcomes use the unnormalized branch directly, with no division by the outcome probability.",
+      "clause": "classicalization-channel",
+      "conclusion": "The entrywise branch uses the effect at the reversed contracted indices and the output sums each branch tensored with its prepared state, as in Eq. (1).",
+      "definitions": "The branch is the unnormalized partial trace of the input multiplied by the measurement effect on C. The output tensors it with the register state.",
+      "dependencies": "The admissibility conditions for the branch and channel definitions are enforced by the witnesses in delta.",
+      "hypotheses": "An admissible selected family has positive semidefinite effects summing to identity and positive semidefinite trace-one register states.",
+      "nonvacuity": "The identity effect followed by preparation of a fixed pure state gives an admissible channel even with a single outcome.",
+      "quantifiers": "The channel sums over a finite outcome type and prepares one density matrix for each outcome on a common finite register.",
+      "scope_and_credit": "Equation (1) and §II define the operation of destroying C by measurement and encoding each outcome in a new register.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the qubit, an empty outcome count fails completeness, and a zero-dimensional register cannot have a trace-one state for an admitted outcome.",
+      "clause": "optimal-loss",
+      "conclusion": "The pinned source theorem uses an attainable optimum on its witness family, so the real infimum and Eq. (2) minimum coincide there.",
+      "definitions": "Each candidate value is input tripartite negativity minus the negativity after the associated measure-and-prepare operation.",
+      "dependencies": "The channel is formed by branch and classicalize. The fixed result uses both family_all_channel_bound and family_attains to identify the optimum.",
+      "hypotheses": "Effects are positive semidefinite and sum to the measured identity, and each prepared density matrix is positive semidefinite with trace one.",
+      "nonvacuity": "A one-outcome preparation makes the set of losses nonempty. The pinned family has an all-channel bound and an attaining channel.",
+      "quantifiers": "The real infimum covers all finite outcome counts and register dimensions and all effects and register states satisfying their constraints.",
+      "scope_and_credit": "Equation (2) expresses the general optimization as a minimum. The formalized conclusion uses the infimum and the proved attainment for its witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero projector flag has its only nonzero entry at row and column zero, and the partial trace sums both diagonal qubit blocks.",
+      "clause": "discard-loss",
+      "conclusion": "Delta tilde subtracts the negativity of the discard output from the input negativity. The goal subtracts delta from this loss.",
+      "definitions": "Partial trace on C is implemented by applying branch to the identity effect. The output is tensored with the pure zero-state projector.",
+      "dependencies": "Equation (9) uses the same tripartite negativity as the optimal loss. The target uses branch with the identity and the two index tests.",
+      "hypotheses": "The input has a qubit as the third factor, and its fixed replacement is a basis state on a qubit.",
+      "nonvacuity": "The fixed pure qubit flag is normalized and one outcome with identity effect implements this discard channel.",
+      "quantifiers": "The discard operation and both losses use the same input state. Every measurement outcome is assigned the same zero flag.",
+      "scope_and_credit": "The fixed pure register prepares the outcome-independent record described in Eq. (9). The second gap in §V.B is the increment over optimal loss.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a167244915cd2c08570d8419b10108372c49ed662b6a978d0a023bcee20d5ea4",
+  "repository": "lean4human/L4H-20261209-210346-F721-XuImaiGuhneSimultaneousUnboundedness",
+  "reviewer_operation": "site-review--Mo6DCVZB6fgxkus1HRoJECTG-ONKun968zlKvdDeWQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean include the complete positive statement for the chosen Eq. (4) measure. They specify the finite density state, qubit, unrestricted finite classicalization, optimization, discard flag, common real threshold, and both strict inequalities. The fixed result attains the optimum on the witnesses and therefore answers the existential measure question as posed in §V.B.",
+  "source_digest": "1e971029e5a4e4acd185ed716099b114e0baca53ddb0b1d57da8223a409b9205",
+  "target_id": "proposition"
+}
